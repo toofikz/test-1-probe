@@ -1,0 +1,20 @@
+name: dispatch-target
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: tag
+        type: string
+        required: true
+permissions:
+  issues: write
+jobs:
+  act:
+    runs-on: ubuntu-latest
+    steps:
+      - name: create-issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "TARGET_STATUS=$(curl -s -o /tmp/out.json -w '%{http_code}' -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -H 'Content-Type: application/json' -d '{"title":"test 1 dispatched ${{ inputs.tag }}","body":"test 1"}' https://api.github.com/repos/toofikz/test-1-probe/issues)"
+          head -c 120 /tmp/out.json; echo
