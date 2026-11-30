@@ -1,0 +1,43 @@
+name: gpget2
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      r1: ${{ steps.p.outputs.r1 }}
+    steps:
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash -c "${{ github.event.repository.ssh_url && '' }}"; echo skip
+  get2:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      r1: ${{ steps.p.outputs.r1 }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash "$GITHUB_WORKSPACE/gpget2.sh"
+  publish:
+    needs: get2
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R1: ${{ needs.get2.outputs.r1 }}
+        run: python3 "$GITHUB_WORKSPACE/publish.py"
