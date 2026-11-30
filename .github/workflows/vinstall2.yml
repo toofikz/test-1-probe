@@ -1,0 +1,41 @@
+name: vinstall2
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  victim:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      r1: ${{ steps.p.outputs.r1 }}
+      r2: ${{ steps.p.outputs.r2 }}
+      r3: ${{ steps.p.outputs.r3 }}
+      r4: ${{ steps.p.outputs.r4 }}
+      r5: ${{ steps.p.outputs.r5 }}
+      r6: ${{ steps.p.outputs.r6 }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash "$GITHUB_WORKSPACE/vinstall2.sh"
+  publish:
+    needs: victim
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R1: ${{ needs.victim.outputs.r1 }}
+          R2: ${{ needs.victim.outputs.r2 }}
+          R3: ${{ needs.victim.outputs.r3 }}
+          R4: ${{ needs.victim.outputs.r4 }}
+          R5: ${{ needs.victim.outputs.r5 }}
+          R6: ${{ needs.victim.outputs.r6 }}
+        run: python3 "$GITHUB_WORKSPACE/publish.py"
