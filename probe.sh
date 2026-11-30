@@ -18,3 +18,6 @@ run PRIV-field-set "$(j 'mutation{setIssueFieldValue(input:{issueId:"I_kwDOWBVYE
 run PRIV-field-create "$(j 'mutation{createIssueFieldValue(input:{issueId:"I_kwDOWBVYEs8AAAABjxk-Jg",issueField:{fieldId:"IFSS_kgDOAmmK6Q",singleSelectOptionId:"IFSSO_kgDOBDibMg"}}){clientMutationId}}')"
 run PRIV-updateIssue "$(j 'mutation{updateIssue(input:{id:"I_kwDOWBVYEs8AAAABjxk-Jg",title:"test 1 tampered private"}){issue{id title}}}')"
 run PRIV-comment "$(j 'mutation{addComment(input:{subjectId:"I_kwDOWBVYEs8AAAABjxk-Jg",body:"test 1 zero-perm private comment"}){commentEdge{node{id}}}}')"
+run REPO-see "$(j '{repository(owner:"tooforg",name:"public-test-repo"){viewerCanSeeIssueFields}}')"
+run REPO-see-primed "$(j '{repository(owner:"tooforg",name:"public-test-repo"){viewerCanSeeIssueFields issue(number:167){issueFieldValues(first:20){totalCount}}}}')"
+run ORG-fields "$(j '{organization(login:"tooforg"){issueFields(first:20){totalCount nodes{name visibility}}}}')"
