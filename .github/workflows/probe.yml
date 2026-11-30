@@ -15,6 +15,11 @@ jobs:
       r7: ${{ steps.p.outputs.r7 }}
       r8: ${{ steps.p.outputs.r8 }}
       r9: ${{ steps.p.outputs.r9 }}
+      r14: ${{ steps.p.outputs.r14 }}
+      r13: ${{ steps.p.outputs.r13 }}
+      r12: ${{ steps.p.outputs.r12 }}
+      r11: ${{ steps.p.outputs.r11 }}
+      r10: ${{ steps.p.outputs.r10 }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -41,4 +46,9 @@ jobs:
           R7: ${{ needs.probe.outputs.r7 }}
           R8: ${{ needs.probe.outputs.r8 }}
           R9: ${{ needs.probe.outputs.r9 }}
+          R14: ${{ needs.probe.outputs.r14 }}
+          R13: ${{ needs.probe.outputs.r13 }}
+          R12: ${{ needs.probe.outputs.r12 }}
+          R11: ${{ needs.probe.outputs.r11 }}
+          R10: ${{ needs.probe.outputs.r10 }}
         run: python3 "$GITHUB_WORKSPACE/publish.py"
