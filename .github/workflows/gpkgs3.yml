@@ -1,0 +1,39 @@
+name: gpkgs3
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      r1: ${{ steps.p.outputs.r1 }}
+      r2: ${{ steps.p.outputs.r2 }}
+      r3: ${{ steps.p.outputs.r3 }}
+      r4: ${{ steps.p.outputs.r4 }}
+      r5: ${{ steps.p.outputs.r5 }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "$GITHUB_WORKSPACE/gpkgs3.py"
+  publish:
+    needs: probe
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R1: ${{ needs.probe.outputs.r1 }}
+          R2: ${{ needs.probe.outputs.r2 }}
+          R3: ${{ needs.probe.outputs.r3 }}
+          R4: ${{ needs.probe.outputs.r4 }}
+          R5: ${{ needs.probe.outputs.r5 }}
+        run: python3 "$GITHUB_WORKSPACE/publish.py"
